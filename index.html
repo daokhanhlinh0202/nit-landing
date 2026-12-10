@@ -789,7 +789,7 @@ input,select,textarea{font:inherit}
       var toSheet = fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: p }).then(function () { return true; }, function () { return false; });
       var toHub = fetch(HS_URL, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fields: hubspotFields(fd), context: { pageUri: location.href, pageName: document.title } })
+        body: JSON.stringify({ fields: hubspotFields(fd), context: { pageName: document.title } })
       }).then(function (r) { return r.ok; }, function () { return false; });
 
       Promise.all([toSheet, toHub]).then(function (r) {
